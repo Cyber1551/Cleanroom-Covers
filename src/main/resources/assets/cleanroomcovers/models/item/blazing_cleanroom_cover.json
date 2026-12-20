@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cleanroomcovers:item/blazing_cleanroom_cover"
+  }
+}

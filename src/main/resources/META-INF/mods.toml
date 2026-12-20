@@ -33,3 +33,11 @@ versionRange = "[7.0.0,)"
 # Load AFTER GregTech so its classes (and mixin targets) exist when this mod loads
 ordering = "AFTER"
 side = "BOTH"
+
+[[dependencies.${mod_id}]]
+modId = "phoenix_gregic_additons"
+# Optional: enables the Blazing Cleanroom Cover when present
+mandatory = false
+versionRange = "[0,)"
+ordering = "AFTER"
+side = "BOTH"

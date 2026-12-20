@@ -1,5 +1,6 @@
 package com.cyber.cleanroomcovers.cover;
 
+import com.cyber.cleanroomcovers.config.CleanroomCoversConfig;
 import com.gregtechceu.gtceu.api.capability.ICleanroomReceiver;
 import com.gregtechceu.gtceu.api.capability.ICoverable;
 import com.gregtechceu.gtceu.api.cover.CoverBehavior;
@@ -9,40 +10,56 @@ import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiController;
 import com.gregtechceu.gtceu.api.machine.feature.multiblock.IMultiPart;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
+
+import java.util.function.Supplier;
 
 public class CleanroomCover extends CoverBehavior {
-    private final CleanroomType _cleanroomType;
+    private final Supplier<CleanroomType> _cleanroomType;
 
-    public CleanroomCover(CoverDefinition definition, ICoverable coverHolder, Direction attachedSide, CleanroomType cleanroomType) {
+    public CleanroomCover(CoverDefinition definition, ICoverable coverHolder, Direction attachedSide, Supplier<CleanroomType> cleanroomType) {
         super(definition, coverHolder, attachedSide);
         _cleanroomType = cleanroomType;
     }
 
     @Override
     public boolean canAttach() {
-        return super.canAttach() && getRejectReason(coverHolder) == null;
+        return super.canAttach() && getRejectReason(coverHolder, coverDefinition) == null;
     }
 
-    // Why a cleanroom cover can't be attached to the given holder
-    public static String getRejectReason(ICoverable coverHolder) {
+    // Why a cleanroom cover of the given definition can't be attached to the given holder; null when it can
+    public static Component getRejectReason(ICoverable coverHolder, CoverDefinition definition) {
         var machine = MetaMachine.getMachine(coverHolder.getLevel(), coverHolder.getPos());
+        var cleanroomCovers = coverHolder.getCovers().stream().filter(c -> c instanceof CleanroomCover).toList();
+        var maxCovers = CleanroomCoversConfig.maxCoversPerMachine();
 
-        if (coverHolder.getCovers().stream().anyMatch(c -> c instanceof CleanroomCover)) {
-            return "cover.cleanroomcovers.reject.already";
+        // One per machine (the default) keeps the original message for any second cover
+        if (maxCovers == 1 && !cleanroomCovers.isEmpty()) {
+            return Component.translatable("cover.cleanroomcovers.reject.already");
+        }
+
+        // Compared by definition: an optional cover's cleanroom type may be null
+        if (cleanroomCovers.stream().anyMatch(c -> c.coverDefinition == definition)) {
+            return Component.translatable("cover.cleanroomcovers.reject.same_type");
+        }
+
+        if (cleanroomCovers.size() >= maxCovers) {
+            return Component.translatable("cover.cleanroomcovers.reject.max", maxCovers);
         }
 
         if (machine instanceof IMultiController || machine instanceof IMultiPart) {
-            return "cover.cleanroomcovers.reject.multiblock";
+            return Component.translatable("cover.cleanroomcovers.reject.multiblock");
         }
 
         if (!(machine instanceof ICleanroomReceiver)) {
-            return "cover.cleanroomcovers.reject.not_receiver";
+            return Component.translatable("cover.cleanroomcovers.reject.not_receiver");
         }
 
         return null;
     }
 
+    // May be null for an optional type whose mod didn't register it
     public CleanroomType getCleanroomType() {
-        return _cleanroomType;
+        return _cleanroomType.get();
     }
 }

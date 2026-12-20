@@ -18,6 +18,10 @@ public class CleanroomCoversCreativeTab {
         if (event.getTabKey().equals(GT_ITEM_TAB)) {
             event.accept(CleanroomCoverItems.CLEANROOM_COVER.get());
             event.accept(CleanroomCoverItems.STERILE_CLEANROOM_COVER.get());
+
+            if (CleanroomCoverItems.BLAZING_CLEANROOM_COVER != null) {
+                event.accept(CleanroomCoverItems.BLAZING_CLEANROOM_COVER.get());
+            }
         }
     }
 }

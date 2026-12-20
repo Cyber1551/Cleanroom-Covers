@@ -1,0 +1,17 @@
+{
+  "conditions": [
+    { "type": "forge:mod_loaded", "modid": "phoenix_gregic_additons" },
+    { "type": "forge:item_exists", "item": "phoenix_gregic_additons:blazing_filter_casing" }
+  ],
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "CCC",
+    "CAC",
+    "CCC"
+  ],
+  "key": {
+    "A": { "item": "cleanroomcovers:sterile_cleanroom_cover" },
+    "C": { "item": "phoenix_gregic_additons:blazing_filter_casing" }
+  },
+  "result": { "item": "cleanroomcovers:blazing_cleanroom_cover", "count": 1 }
+}

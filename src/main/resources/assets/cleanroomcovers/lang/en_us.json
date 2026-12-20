@@ -1,6 +1,7 @@
 {
     "item.cleanroomcovers.cleanroom_cover": "Cleanroom Cover",
     "item.cleanroomcovers.sterile_cleanroom_cover": "Sterile Cleanroom Cover",
+    "item.cleanroomcovers.blazing_cleanroom_cover": "Blazing Cleanroom Cover",
 
     "item.cleanroomcovers.cleanroom_cover.tooltip.0": "For granting Cleanroom access to single-block machines!",
     "item.cleanroomcovers.cleanroom_cover.tooltip.1": "Grants as:",
@@ -10,7 +11,13 @@
     "item.cleanroomcovers.sterile_cleanroom_cover.tooltip.1": "Grants as:",
     "item.cleanroomcovers.sterile_cleanroom_cover.tooltip.2": "  §aSterile Cleanroom",
 
-    "cover.cleanroomcovers.reject.already": "§cThis machine already has a cleanroom cover",
-    "cover.cleanroomcovers.reject.multiblock": "§cCan only be placed on single-block machines",
-    "cover.cleanroomcovers.reject.not_receiver": "§cThis machine can't use a cleanroom"
+    "item.cleanroomcovers.blazing_cleanroom_cover.tooltip.0": "For granting Blazing Cleanroom access to single-block machines!",
+    "item.cleanroomcovers.blazing_cleanroom_cover.tooltip.1": "Grants as:",
+    "item.cleanroomcovers.blazing_cleanroom_cover.tooltip.2": "  §aBlazing Cleanroom",
+
+    "cover.cleanroomcovers.reject.already": "This machine already has a cleanroom cover",
+    "cover.cleanroomcovers.reject.same_type": "This machine already has this cleanroom cover",
+    "cover.cleanroomcovers.reject.max": "This machine already has the maximum of %s cleanroom covers",
+    "cover.cleanroomcovers.reject.multiblock": "Can only be placed on single-block machines",
+    "cover.cleanroomcovers.reject.not_receiver": "This machine can't use a cleanroom"
 }

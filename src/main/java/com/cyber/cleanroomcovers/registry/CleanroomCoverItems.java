@@ -20,7 +20,7 @@ public class CleanroomCoverItems {
 
     public static final ItemEntry<ComponentItem> STERILE_CLEANROOM_COVER = coverItem("sterile_cleanroom_cover", "Sterile Cleanroom Cover", () -> CleanroomCoverDefinitions.STERILE_CLEANROOM_COVER);
 
-    // Null unless Phoenix Gregic Additons is loaded
+    // Null unless Phoenix Gregic Additions is loaded
     public static final ItemEntry<ComponentItem> BLAZING_CLEANROOM_COVER = PhoenixCompat.isLoaded()
             ? coverItem("blazing_cleanroom_cover", "Blazing Cleanroom Cover", () -> CleanroomCoverDefinitions.BLAZING_CLEANROOM_COVER)
             : null;

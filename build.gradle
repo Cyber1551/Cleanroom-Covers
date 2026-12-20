@@ -7,7 +7,7 @@ version = project.mod_version
 group = project.mod_group
 base.archivesName = "${project.mod_id}-${project.minecraft_version}"
 
-// Opt-in dev runtime with Phoenix Gregic Additons (and what it needs): -Pphoenix_integration=true
+// Opt-in dev runtime with Phoenix Gregic Additions (and what it needs): -Pphoenix_integration=true
 def phoenixIntegration = project.findProperty('phoenix_integration')?.toString()?.toBoolean() ?: false
 
 java {
@@ -45,7 +45,7 @@ repositories {
         forRepository { maven { url = 'https://api.modrinth.com/maven' } }
         filter { includeGroup('maven.modrinth') }
     }
-    // Applied Energistics 2 (only for the opt-in Phoenix Gregic Additons dev runtime)
+    // Applied Energistics 2 (only for the opt-in Phoenix Gregic Additions dev runtime)
     if (phoenixIntegration) {
         exclusiveContent {
             forRepository { maven { name = 'ModMaven'; url = 'https://modmaven.dev/' } }
@@ -115,7 +115,7 @@ dependencies {
     // JEI (dev-only)
     modLocalRuntime "mezz.jei:jei-${project.minecraft_version}-forge:${project.jei_version}"
 
-    // Phoenix Gregic Additons and the mods it needs to start (dev-only, opt-in with -Pphoenix_integration=true)
+    // Phoenix Gregic Additions and the mods it needs to start (dev-only, opt-in with -Pphoenix_integration=true)
     if (phoenixIntegration) {
         modLocalRuntime "curse.maven:phoenix-gregic-additons-1344982:${project.phoenix_file_id}"
         modLocalRuntime("appeng:appliedenergistics2-forge:${project.phoenix_appeng_version}") { transitive = false }

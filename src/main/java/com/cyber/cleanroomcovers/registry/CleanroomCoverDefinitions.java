@@ -14,12 +14,12 @@ import java.util.function.Supplier;
 public class CleanroomCoverDefinitions {
     public static CoverDefinition CLEANROOM_COVER;
     public static CoverDefinition STERILE_CLEANROOM_COVER;
-    // Only registered when Phoenix Gregic Additons is loaded
+    // Only registered when Phoenix Gregic Additions is loaded
     public static CoverDefinition BLAZING_CLEANROOM_COVER;
 
     private static final ResourceLocation FILTER_CASING = new ResourceLocation("gtceu", "block/casings/cleanroom/filter_casing");
     private static final ResourceLocation STERILE_FILTER_CASING = new ResourceLocation("gtceu", "block/casings/cleanroom/sterilizing_filter_casing");
-    // Phoenix Gregic Additons ships this texture under the gtceu namespace
+    // Phoenix Gregic Additions ships this texture under the gtceu namespace
     private static final ResourceLocation BLAZING_FILTER_CASING = new ResourceLocation("gtceu", "block/casings/cleanroom/blazing_filter_casing");
 
     public static void init() {

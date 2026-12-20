@@ -4,7 +4,7 @@ import com.cyber.cleanroomcovers.CleanroomCovers;
 import com.gregtechceu.gtceu.api.machine.multiblock.CleanroomType;
 import net.minecraftforge.fml.ModList;
 
-// Optional Phoenix Gregic Additons integration. Looked up by name only: no compile-time dependency on that mod.
+// Optional Phoenix Gregic Additions integration. Looked up by name only: no compile-time dependency on that mod.
 public class PhoenixCompat {
     public static final String MOD_ID = "phoenix_gregic_additons";
     public static final String BLAZING_TYPE = "blazing_cleanroom";

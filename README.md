@@ -5,13 +5,13 @@
 
 ## About
 
-A 1.20.1 [GregTech: CEu Modern](https://www.curseforge.com/minecraft/mc-mods/gregtechceu-modern) addon that adds two covers for granting cleanroom access to single-block machines, plus a third when [Phoenix Gregic Additons](https://www.curseforge.com/minecraft/mc-mods/phoenix-gregic-additons) is installed.
+A 1.20.1 [GregTech: CEu Modern](https://www.curseforge.com/minecraft/mc-mods/gregtechceu-modern) addon that adds two covers for granting cleanroom access to single-block machines, plus a third when [Phoenix Gregic Additions](https://www.curseforge.com/minecraft/mc-mods/phoenix-gregic-additons) is installed.
 
 See [Releases](https://github.com/Cyber1551/Cleanroom-Covers/releases) for the compiled jars.
 
 ## Features
 
-Introduces two covers (three with Phoenix Gregic Additons) that grant a **single-block machine** cleanroom access...no multiblock cleanroom required.
+Introduces two covers (three with Phoenix Gregic Additions) that grant a **single-block machine** cleanroom access...no multiblock cleanroom required.
 
 |                                                                        | Cover                                    | Grants              |
 |------------------------------------------------------------------------|------------------------------------------|---------------------|
@@ -23,9 +23,9 @@ Introduces two covers (three with Phoenix Gregic Additons) that grant a **single
 - **One per machine (configurable):** by default a machine accepts a single cleanroom cover. `maxCoversPerMachine` (1-3) in the server config `cleanroomcovers-server.toml` raises the limit; a machine never takes two covers of the same type, and each cover uses a face.
 - **Stacks with real cleanrooms:** if the machine is also inside an actual cleanroom, *both* the room's type and the cover's type apply (e.g. a machine in a regular cleanroom with a Sterile cover satisfies recipes needing `CLEANROOM` **and** `STERILE_CLEANROOM`).
 
-### Optional integration: Phoenix Gregic Additons
+### Optional integration: Phoenix Gregic Additions
 
-When [Phoenix Gregic Additons](https://www.curseforge.com/minecraft/mc-mods/phoenix-gregic-additons) is installed, a **Blazing Cleanroom Cover** is added that grants that mod's `BLAZING_CLEANROOM`. Without it, the cover, its recipe and its creative-tab entry don't exist.
+When [Phoenix Gregic Additions](https://www.curseforge.com/minecraft/mc-mods/phoenix-gregic-additons) is installed, a **Blazing Cleanroom Cover** is added that grants that mod's `BLAZING_CLEANROOM`. Without it, the cover, its recipe and its creative-tab entry don't exist.
 
 If a modpack disables that mod's blazing cleanroom (both its Blazing Filter Casing and its blazing maintenance hatch), the cover still exists but does nothing.
 
@@ -45,7 +45,7 @@ Hold a cover and right-click the face of a single-block machine to attach it. Th
 
 - Minecraft **1.20.1** (Forge)
 - [GregTech CEu Modern](https://www.curseforge.com/minecraft/mc-mods/gregtechceu-modern)
-- *Optional:* [Phoenix Gregic Additons](https://www.curseforge.com/minecraft/mc-mods/phoenix-gregic-additons) (adds the Blazing Cleanroom Cover)
+- *Optional:* [Phoenix Gregic Additions](https://www.curseforge.com/minecraft/mc-mods/phoenix-gregic-additons) (adds the Blazing Cleanroom Cover)
 
 ## License
 
